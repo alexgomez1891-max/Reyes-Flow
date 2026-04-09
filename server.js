@@ -2,10 +2,12 @@ const express = require('express');
 const cors = require('cors');
 const { createClient } = require('@supabase/supabase-js'); // NEW: Supabase Client
 const helmet = require('helmet'); // Mandatory: Secure HTTP headers
-const jwt = require('jsonwebtoken'); // Mandatory: JWT for secure, stateless authentication
+// REMOVED: const jwt = require('jsonwebtoken'); // Handled by Supabase SDK
 const nodemailer = require('nodemailer');
 const crypto = require('crypto'); // Sec-Op: Cryptographic utilities
 require('dotenv').config();
+const { Resend } = require('resend');
+const resend = new Resend("re_QhkE1GuM_HpSiPQqAYF4Dm7vZuJBh5bKw"); // Ej: 're_...'
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -46,16 +48,24 @@ app.use(express.json({ limit: '10kb' })); // Mandatory: Payload size limit
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public')); // Serve static files from 'public' directory
 
-const requireAuth = (req, res, next) => {
+const requireAuth = async (req, res, next) => {
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
         return res.status(401).json({ error: "Unauthorized: Missing token." });
     }
     const token = authHeader.split(' ')[1];
-    jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-        if (err) return res.status(403).json({ error: "Forbidden: Invalid or expired token." });
-        next();
-    });
+
+    // Sec-Op: Verify token using Supabase Auth instead of local JWT secret
+    const { data: { user }, error } = await supabase.auth.getUser(token);
+
+    if (error || !user) {
+        return res.status(403).json({ error: "Forbidden: Invalid or expired token." });
+    }
+
+    // Optional: Check for admin role if using Supabase roles (RBAC)
+    // For now, we assume if they have a valid session user from Supabase, they are authorized.
+    req.user = user;
+    next();
 };
 
 app.get('/api/inventory', async function (request, response) {
@@ -76,6 +86,7 @@ app.get('/api/inventory', async function (request, response) {
 app.post('/api/checkout', async function (request, response) {
     const { items: purchasedItems, contactName, whatsappNumber } = request.body;
 
+    // --- 1. Validation & Sanitization ---
     if (!Array.isArray(purchasedItems) || purchasedItems.length === 0) {
         return response.status(400).json({ error: "Invalid payload format." });
     }
@@ -89,6 +100,7 @@ app.post('/api/checkout', async function (request, response) {
     const cleanName = contactName.replace(/[&<>"']/g, match => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[match]));
     const cleanPhone = whatsappNumber.replace(/[^\d+]/g, '');
 
+    // --- 2. Database Fetch & Math ---
     const { data: rows, error: priceError } = await supabase.from('products').select('name, price').in('name', purchasedItems);
     if (priceError) return response.status(500).json({ error: "Server Error" });
 
@@ -108,17 +120,41 @@ app.post('/api/checkout', async function (request, response) {
     const ticketId = `TCK-${Math.floor(1000 + Math.random() * 9000)}`;
     const ticketData = { ticketId, customer: cleanName, whatsapp: cleanPhone, items: formattedItemsList, total: calculatedTotal.toFixed(2), message: "Items reserved successfully." };
 
+    // --- 3. Save to Database ---
     const { error: insertError } = await supabase.from('orders').insert({
         ticket_id: ticketId, customer_name: cleanName, whatsapp: cleanPhone, items: jsonbItems, total_price: calculatedTotal
     });
     if (insertError) return response.status(500).json({ error: "Server Error" });
 
-    const mailOptions = {
-        from: process.env.ADMIN_EMAIL, to: process.env.ADMIN_EMAIL, subject: `🚨 New Order: ${ticketId}`,
-        text: `New reservation from ${cleanName}!\n\nWhatsApp: ${cleanPhone}\n\nItems Ordered:\n${formattedItemsList.join('\n')}\n\nGrand Total: $${calculatedTotal.toFixed(2)}\n\nLog in to the Admin Portal to manage this order.`
-    };
-    transporter.sendMail(mailOptions).catch(err => console.error("Email failed:", err));
+    // --- 4. NEW RESEND EMAIL LOGIC ---
+    try {
+        await resend.emails.send({
+            from: 'Lumina Notifications <onboarding@resend.dev>', // MUST be this exact email on the free tier!
+            to: [process.env.ADMIN_EMAIL], // MUST be the email you registered with Resend!
+            subject: `🚨 New Order: ${ticketId}`,
+            html: `
+                <div style="font-family: Arial, sans-serif; padding: 20px; border: 1px solid #eaeaea; border-radius: 8px; max-width: 500px;">
+                    <h2 style="color: #1a1a1a; margin-top: 0;">New Reservation Received! 🎉</h2>
+                    <p><strong>Customer:</strong> ${cleanName}</p>
+                    <p><strong>WhatsApp:</strong> <a href="https://wa.me/${cleanPhone}">${cleanPhone}</a></p>
+                    <hr style="border: 1px solid #eaeaea; margin: 20px 0;">
+                    <h3 style="color: #333;">Items Ordered:</h3>
+                    <ul style="color: #555;">
+                        ${formattedItemsList.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                    <h3 style="color: #1a1a1a;">Grand Total: $${calculatedTotal.toFixed(2)}</h3>
+                    <p style="color: #888; font-size: 12px; margin-top: 30px;">Log in to the Admin Portal to manage this order.</p>
+                </div>
+            `,
+            text: `New reservation from ${cleanName}!\n\nWhatsApp: ${cleanPhone}\n\nItems Ordered:\n${formattedItemsList.join('\n')}\n\nGrand Total: $${calculatedTotal.toFixed(2)}`
+        });
+    } catch (emailError) {
+        // We log the error, but we don't crash the server. 
+        // If the email fails, the customer still successfully checked out!
+        console.error("Resend Email failed:", emailError);
+    }
 
+    // --- 5. Final Response ---
     return response.json(ticketData);
 });
 
@@ -162,9 +198,22 @@ app.put('/api/admin/products/:id/stock', requireAuth, async (req, res) => {
 });
 
 app.get('/api/products', async (req, res) => {
-    const { data: rows, error } = await supabase.from('products').select('*').order('id', { ascending: true });
-    if (error) return res.status(500).json({ error: "Server Error" });
-    res.json({ products: rows });
+    try {
+        // Query Supabase instead of local SQLite
+        const { data, error } = await supabase
+            .from('products')
+            .select('*')
+            .order('id', { ascending: true });
+
+        if (error) throw error;
+
+        // Secure Headers (Anti-XSS)
+        res.setHeader('Content-Type', 'application/json');
+        res.json({ products: data }); // Sec-Op: Wrapped in object for compatibility with index.html
+    } catch (err) {
+        console.error("Supabase Fetch Error:", err.message);
+        res.status(500).json({ error: "Internal Server Error" });
+    }
 });
 
 app.get('/api/admin/products', requireAuth, async (req, res) => {
