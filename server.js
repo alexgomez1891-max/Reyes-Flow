@@ -145,16 +145,17 @@ app.post('/api/checkout', async function (request, response) {
     try {
         // 1. Correo de alerta para ti (El administrador)
         await resend.emails.send({
-            from: 'Sistema OG Reyes <admin@og-reyes.online>', 
-            to: [process.env.ADMIN_EMAIL], 
+            from: 'Sistema OG Reyes <admin@og-reyes.online>',
+            to: [process.env.ADMIN_EMAIL],
             subject: `🚨 Nueva Orden: ${ticketId}`,
             html: `<p>Nueva orden de ${cleanName} (${cleanEmail}). Total: $${calculatedTotal.toFixed(2)}</p>`
         });
 
         // 2. Recibo para el cliente
         await resend.emails.send({
-            from: 'OG Reyes <ventas@og-reyes.online>', 
-            to: [cleanEmail], 
+            from: 'OG Reyes <ventas@og-reyes.online>',
+            to: [cleanEmail],
+            reply_to: 'tu_correo_personal@gmail.com'
             subject: `OG Reyes - Tu Recibo Oficial [${ticketId}]`,
             html: `<h2>¡Gracias por tu compra, ${cleanName}!</h2><p>Tu número de ticket es <strong>${ticketId}</strong>.</p><p>Total pagado: $${calculatedTotal.toFixed(2)}</p><p>Nos pondremos en contacto contigo pronto.</p>`
         });
