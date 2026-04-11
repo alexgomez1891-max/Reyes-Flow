@@ -770,7 +770,7 @@
 
         async function loadProducts() {
             try {
-                const response = await fetch('http://localhost:3000/api/products');
+                const response = await fetch('https://reyes-flow-production.up.railway.app/api/products');
                 const data = await response.json();
                 const grid = document.getElementById('productGrid');
                 grid.innerHTML = '';
@@ -969,7 +969,7 @@
             checkoutBtn.innerText = "Processing...";
 
             try {
-                const response = await fetch('http://localhost:3000/api/checkout', {
+                const response = await fetch('https://reyes-flow-production.up.railway.app/api/checkout', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
