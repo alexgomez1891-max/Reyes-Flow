@@ -4,17 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumina Boutique | Urban Streetwear</title>
+    <title>OG REYES | Urban Streetwear</title>
     <meta name="description"
-        content="Premium urban streetwear and luxury fashion. Shop the Lumina Boutique curated collection.">
+        content="Premium urban streetwear and luxury fashion. Shop the OG REYES curated collection.">
     <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Grotesk:wght@400;600&family=Syne:wght@700;800&display=swap"
         rel="stylesheet">
 
     <style>
         :root {
-            --red: #D71A1B;
-            --red-dark: #a01212;
+            --red: #007bdd;
+            --red-dark: #0056b3;
             --black: #0a0a0a;
             --white: #f5f5f0;
             --gray: #1c1c1c;
@@ -32,7 +32,7 @@
         body {
             background-color: var(--black);
             color: var(--white);
-            font-family: 'Barlow', sans-serif;
+            font-family: 'Pirata One', system-ui;
             overflow-x: hidden;
         }
 
@@ -50,9 +50,9 @@
         }
 
         .logo {
-            font-family: 'Bebas Neue', cursive;
-            font-size: 2rem;
-            letter-spacing: 6px;
+            font-family: 'Pirata One', system-ui;
+            font-size: 40px;
+            letter-spacing: 2px;
             color: var(--white);
             text-transform: uppercase;
         }
@@ -62,10 +62,10 @@
         }
 
         .cart-status {
-            font-family: 'Barlow Condensed', sans-serif;
+            font-family: 'Syne', sans-serif;
             font-weight: 700;
             font-size: 1rem;
-            letter-spacing: 2px;
+            letter-spacing: 0px;
             text-transform: uppercase;
             cursor: pointer;
             display: flex;
@@ -116,9 +116,11 @@
         }
 
         .hero-tagline {
-            font-family: 'Bebas Neue', cursive;
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            letter-spacing: 6px;
+            font-family: 'Pirata One', system-ui;
+            font-weight: 400;
+            font-size: clamp(3rem, 8vw, 6rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
             line-height: 1;
             color: var(--white);
             text-shadow: 2px 4px 20px rgba(0, 0, 0, 0.7);
@@ -129,9 +131,9 @@
         }
 
         .hero-sub {
-            font-family: 'Barlow Condensed', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 1.1rem;
-            letter-spacing: 3px;
+            letter-spacing: 0px;
             text-transform: uppercase;
             color: #ccc;
             margin-top: 6px;
@@ -145,17 +147,17 @@
         }
 
         .section-header h1 {
-            font-family: 'Bebas Neue', cursive;
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            letter-spacing: 8px;
-            text-transform: uppercase;
+            font-family: 'Pirata One', system-ui;
+            font-weight: 400;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            letter-spacing: 2px;
             color: var(--white);
         }
 
         .section-header p {
-            font-family: 'Barlow Condensed', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 1rem;
-            letter-spacing: 3px;
+            letter-spacing: 0px;
             text-transform: uppercase;
             color: var(--text-muted);
             margin-top: 8px;
@@ -188,11 +190,12 @@
             position: relative;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             overflow: hidden;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         .product-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 20px 40px rgba(215, 26, 27, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 123, 221, 0.2);
             border-color: var(--red);
         }
 
@@ -218,17 +221,17 @@
         }
 
         .product-name {
-            font-family: 'Barlow Condensed', sans-serif;
+            font-family: 'Syne', sans-serif;
             font-weight: 700;
             font-size: 1.25rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+            letter-spacing: 0px;
             color: var(--white);
             margin-bottom: 6px;
         }
 
         .price {
-            font-family: 'Bebas Neue', cursive;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
             font-size: 1.6rem;
             color: var(--red);
             letter-spacing: 2px;
@@ -244,9 +247,9 @@
         }
 
         .stock-alert {
-            font-family: 'Barlow Condensed', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 0.85rem;
-            letter-spacing: 2px;
+            letter-spacing: 0px;
             text-transform: uppercase;
             font-weight: 600;
             margin-bottom: 16px;
@@ -301,10 +304,10 @@
         }
 
         .filter-btn {
-            font-family: 'Barlow Condensed', sans-serif;
+            font-family: 'Syne', sans-serif;
             font-weight: 700;
             font-size: 0.85rem;
-            letter-spacing: 2px;
+            letter-spacing: 0px;
             text-transform: uppercase;
             background: var(--gray);
             border: 1px solid var(--gray-mid);
@@ -329,10 +332,10 @@
 
         /* ============ BUTTONS ============ */
         button {
-            font-family: 'Barlow Condensed', sans-serif;
+            font-family: 'Syne', sans-serif;
             font-weight: 700;
             font-size: 0.95rem;
-            letter-spacing: 3px;
+            letter-spacing: 0px;
             text-transform: uppercase;
             border: none;
             cursor: pointer;
@@ -376,6 +379,7 @@
             display: flex;
             flex-direction: column;
             text-align: left;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         .cart-sidebar.open {
@@ -392,9 +396,10 @@
         }
 
         .cart-header h2 {
-            font-family: 'Bebas Neue', cursive;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
             font-size: 1.8rem;
-            letter-spacing: 4px;
+            letter-spacing: 0px;
             color: var(--white);
         }
 
@@ -425,8 +430,8 @@
             border-bottom: 1px solid var(--gray-mid);
             font-size: 0.9rem;
             color: #ccc;
-            font-family: 'Barlow Condensed', sans-serif;
-            letter-spacing: 1px;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 0px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -475,18 +480,21 @@
             width: 90%;
             text-align: center;
             animation: slideUp 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
         }
 
         .modal-box h3 {
-            font-family: 'Bebas Neue', cursive;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
             font-size: 1.6rem;
-            letter-spacing: 4px;
+            letter-spacing: 0px;
+            text-transform: uppercase;
             color: var(--red);
             margin-bottom: 12px;
         }
 
         .modal-box p {
-            font-family: 'Barlow', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 0.95rem;
             color: #ccc;
             margin-bottom: 8px;
@@ -494,10 +502,10 @@
         }
 
         .modal-item-name {
-            font-family: 'Barlow Condensed', sans-serif;
+            font-family: 'Syne', sans-serif;
             font-weight: 700;
             font-size: 1.05rem;
-            letter-spacing: 1px;
+            letter-spacing: 0px;
             text-transform: uppercase;
             color: var(--white);
             margin-bottom: 24px;
@@ -563,9 +571,11 @@
         }
 
         .cart-total {
-            font-family: 'Bebas Neue', cursive;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
             font-size: 1.8rem;
-            letter-spacing: 3px;
+            letter-spacing: 0px;
+            text-transform: uppercase;
             color: var(--red);
             text-align: right;
             margin-top: 20px;
@@ -582,7 +592,7 @@
             background-color: var(--black);
             border: 1px solid var(--gray-mid);
             color: var(--white);
-            font-family: 'Barlow', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 0.9rem;
             outline: none;
             transition: border-color 0.2s;
@@ -615,9 +625,9 @@
             text-align: center;
             padding: 32px;
             border-top: 1px solid #1f1f1f;
-            font-family: 'Barlow Condensed', sans-serif;
-            letter-spacing: 3px;
-            font-size: 0.8rem;
+            font-family: 'Pirata One', system-ui;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
             color: var(--text-muted);
             text-transform: uppercase;
         }
@@ -628,9 +638,11 @@
 
         /* ============ LOADING STATE ============ */
         .loading-text {
-            font-family: 'Bebas Neue', cursive;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
             font-size: 1.4rem;
-            letter-spacing: 4px;
+            letter-spacing: 0px;
+            text-transform: uppercase;
             color: var(--text-muted);
             text-align: center;
             width: 100%;
@@ -643,7 +655,7 @@
 
     <!-- STICKY HEADER -->
     <header class="store-header">
-        <div class="logo">Lumina <span>Boutique</span></div>
+        <div class="logo">OG <span>REYES</span></div>
         <div class="cart-status" id="open-cart-btn">
             &#128722; Cart <span id="cart-counter" class="badge">0</span>
         </div>
@@ -651,10 +663,10 @@
 
     <!-- HERO BANNER -->
     <div class="hero-banner">
-        <img src="https://i.imgur.com/A9yT5Oh.jpeg" alt="Lumina Boutique Banner">
+        <img src="https://i.imgur.com/099Xiqk.jpeg" alt="Flow de Rey Banner">
         <div class="hero-overlay">
-            <div class="hero-tagline">Drop The <span>Latest</span></div>
-            <div class="hero-sub">Limited Drops &mdash; Claim Yours Before They're Gone</div>
+            <div class="hero-tagline">no vistas gacho, viste <span>gabacho</span></div>
+            <div class="hero-sub">Drops exclusivos, agarra el tuyo antes de que se te vaya</div>
         </div>
     </div>
 
@@ -671,6 +683,7 @@
 
         <input type="text" id="customer-name" placeholder="Your Name" class="cart-input">
         <input type="text" id="whatsapp-number" placeholder="WhatsApp Number (e.g. 1234567890)" class="cart-input">
+        <input type="email" id="customer-email" placeholder="Your Email Address" required class="cart-input">
         <button id="checkout-btn">Checkout</button>
     </div>
 
@@ -689,8 +702,8 @@
 
     <!-- PRODUCT SECTION -->
     <div class="section-header">
-        <h1>Featured Collection</h1>
-        <p>A curated selection of casual utility &amp; formal elegance</p>
+        <h1>Coleccion de Rey</h1>
+        <p>De puro andar escogiendo</p>
         <div class="divider"></div>
     </div>
 
@@ -708,7 +721,7 @@
 
     <!-- FOOTER -->
     <footer class="store-footer">
-        &copy; 2025 <span>Lumina Boutique</span> &mdash; All Rights Reserved
+        &copy; 2025 <span>OG REYES</span> &mdash; All Rights Reserved
     </footer>
 
     <script>
@@ -921,18 +934,13 @@
         loadProducts();
 
         checkoutBtn.addEventListener('click', async () => {
-            if (cartItemsArray.length === 0) {
-                alert("Your cart is empty!");
-                return;
-            }
+            // Grab all the inputs
+            const nameInput = document.getElementById('customer-name').value;
+            const phoneInput = document.getElementById('whatsapp-number').value;
+            const emailInput = document.getElementById('customer-email').value; // NEW
 
-            const contactName = document.getElementById('customer-name').value;
-            const whatsappNumber = document.getElementById('whatsapp-number').value;
-
-            if (!contactName || !whatsappNumber) {
-                alert("Please enter your name and WhatsApp number!");
-                return;
-            }
+            if (cartItemsArray.length === 0) return alert("Your cart is empty!");
+            if (!nameInput || !phoneInput || !emailInput) return alert("Please fill in all contact details.");
 
             checkoutBtn.innerText = "Processing...";
 
@@ -942,16 +950,22 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         items: cartItemsArray,
-                        contactName: contactName,
-                        whatsappNumber: whatsappNumber
+                        contactName: nameInput,
+                        whatsappNumber: phoneInput,
+                        customerEmail: emailInput // NEW
                     })
                 });
 
                 const data = await response.json();
 
-                if (!response.ok) {
-                    throw new Error(data.error || "Checkout failed");
+                // Check if the Bouncer stopped them (30 min rule)
+                if (response.status === 429) {
+                    alert(data.error); // "Spam Protection..."
+                    checkoutBtn.innerText = "Checkout";
+                    return;
                 }
+
+                if (!response.ok) throw new Error(data.error || "Checkout failed");
 
                 alert(`Reservation successful!\nTicket ID: ${data.ticketId}\nTotal: $${data.total}\n\nWe will contact you via WhatsApp with payment details!`);
 
@@ -971,7 +985,7 @@
 
             } catch (error) {
                 console.error("Checkout failed", error);
-                alert(error.message || "There was an error processing your checkout.");
+                alert("Error: " + error.message);
                 checkoutBtn.innerText = "Checkout";
             }
         });
