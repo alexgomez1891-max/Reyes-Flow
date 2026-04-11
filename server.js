@@ -7,7 +7,7 @@ const nodemailer = require('nodemailer');
 const crypto = require('crypto'); // Sec-Op: Cryptographic utilities
 require('dotenv').config();
 const { Resend } = require('resend');
-const resend = new Resend("re_QhkE1GuM_HpSiPQqAYF4Dm7vZuJBh5bKw"); // Ej: 're_...'
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -39,7 +39,7 @@ app.use(helmet({
 }));
 
 app.use(cors({
-    origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : ['http://127.0.0.1:5500', 'http://localhost:3000', 'null'],
+    origin: ['https://og-reyes.online', 'https://www.og-reyes.online', 'http://localhost:3000', 'http://127.0.0.1:5500'],
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
@@ -143,23 +143,23 @@ app.post('/api/checkout', async function (request, response) {
 
     // --- Resend Emails ---
     try {
-        // 1. Email to Admin
+        // 1. Correo de alerta para ti (El administrador)
         await resend.emails.send({
-            from: 'Lumina Notifications <onboarding@resend.dev>',
-            to: [process.env.ADMIN_EMAIL],
-            subject: `🚨 New Order: ${ticketId}`,
-            html: `<p>New order from ${cleanName} (${cleanEmail}). Total: $${calculatedTotal.toFixed(2)}</p>`
+            from: 'Sistema OG Reyes <admin@og-reyes.online>', 
+            to: [process.env.ADMIN_EMAIL], 
+            subject: `🚨 Nueva Orden: ${ticketId}`,
+            html: `<p>Nueva orden de ${cleanName} (${cleanEmail}). Total: $${calculatedTotal.toFixed(2)}</p>`
         });
 
-        // 2. Email to Customer (Production Ready - Will work once domain is verified)
+        // 2. Recibo para el cliente
         await resend.emails.send({
-            from: 'Lumina Boutique <onboarding@resend.dev>', // Change 'onboarding@resend.dev' to 'orders@luminaboutique.com' later
-            to: [cleanEmail],
-            subject: `Lumina Boutique - Your Receipt [${ticketId}]`,
-            html: `<h2>Thank you for your order, ${cleanName}!</h2><p>Your ticket ID is ${ticketId}.</p><p>Total: $${calculatedTotal.toFixed(2)}</p>`
+            from: 'OG Reyes <ventas@og-reyes.online>', 
+            to: [cleanEmail], 
+            subject: `OG Reyes - Tu Recibo Oficial [${ticketId}]`,
+            html: `<h2>¡Gracias por tu compra, ${cleanName}!</h2><p>Tu número de ticket es <strong>${ticketId}</strong>.</p><p>Total pagado: $${calculatedTotal.toFixed(2)}</p><p>Nos pondremos en contacto contigo pronto.</p>`
         });
     } catch (emailError) {
-        console.error("Resend Email failed:", emailError);
+        console.error("Error al enviar correos con Resend:", emailError);
     }
 
     return response.json(ticketData);
