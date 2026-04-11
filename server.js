@@ -155,7 +155,7 @@ app.post('/api/checkout', async function (request, response) {
         await resend.emails.send({
             from: 'OG Reyes <ventas@og-reyes.online>',
             to: [cleanEmail],
-            reply_to: 'tu_correo_personal@gmail.com'
+            reply_to: 'tu_correo_personal@gmail.com',
             subject: `OG Reyes - Tu Recibo Oficial [${ticketId}]`,
             html: `<h2>¡Gracias por tu compra, ${cleanName}!</h2><p>Tu número de ticket es <strong>${ticketId}</strong>.</p><p>Total pagado: $${calculatedTotal.toFixed(2)}</p><p>Nos pondremos en contacto contigo pronto.</p>`
         });
