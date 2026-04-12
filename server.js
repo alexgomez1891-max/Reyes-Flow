@@ -11,6 +11,11 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+app.use(cors({
+    origin: ['https://og-reyes.online', 'https://www.og-reyes.online', 'http://localhost:3000', 'http://127.0.0.1:5500'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(helmet({
     contentSecurityPolicy: {
         directives: {
@@ -23,11 +28,7 @@ app.use(helmet({
         }
     }
 }));
-app.use(cors({
-    origin: ['https://og-reyes.online', 'https://www.og-reyes.online', 'http://localhost:3000', 'http://127.0.0.1:5500'],
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization']
-}));
+
 
 // Email Transporter Setup
 const transporter = nodemailer.createTransport({
