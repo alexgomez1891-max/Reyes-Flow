@@ -12,7 +12,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(cors({
-    origin: ['https://og-reyes.online', 'https://www.og-reyes.online', 'http://localhost:3000', 'http://127.0.0.1:5500'],
+    origin: ['https://og-reyes.online', 'https://reyes-flow-production.up.railway.app', 'https://www.og-reyes.online', 'http://localhost:3000', 'http://127.0.0.1:5500'],
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
