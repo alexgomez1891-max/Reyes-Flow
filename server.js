@@ -57,7 +57,7 @@ app.get('/api/products', async (req, res) => {
         if (error) throw error;
         // Sec-Op: Forced JSON content-type
         res.setHeader('Content-Type', 'application/json');
-        res.json({ products: data }); 
+        res.json({ products: data });
     } catch (err) {
         // Sec-Op: Generic error response
         res.status(500).json({ error: "Internal Server Error" });
