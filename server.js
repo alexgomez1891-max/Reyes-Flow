@@ -47,6 +47,23 @@ const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SER
 
 
 
+app.get('/api/products', async (req, res) => {
+    try {
+        const { data, error } = await supabase
+            .from('products')
+            .select('*')
+            .order('id', { ascending: true });
+
+        if (error) throw error;
+        // Sec-Op: Forced JSON content-type
+        res.setHeader('Content-Type', 'application/json');
+        res.json({ products: data }); 
+    } catch (err) {
+        // Sec-Op: Generic error response
+        res.status(500).json({ error: "Internal Server Error" });
+    }
+});
+
 app.use(express.json({ limit: '10kb' })); // Mandatory: Payload size limit
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public')); // Serve static files from 'public' directory
@@ -208,24 +225,7 @@ app.put('/api/admin/products/:id/stock', requireAuth, async (req, res) => {
     res.json({ success: true, message: "Stock updated!" });
 });
 
-app.get('/api/products', async (req, res) => {
-    try {
-        // Query Supabase instead of local SQLite
-        const { data, error } = await supabase
-            .from('products')
-            .select('*')
-            .order('id', { ascending: true });
 
-        if (error) throw error;
-
-        // Secure Headers (Anti-XSS)
-        res.setHeader('Content-Type', 'application/json');
-        res.json({ products: data }); // Sec-Op: Wrapped in object for compatibility with index.html
-    } catch (err) {
-        console.error("Supabase Fetch Error:", err.message);
-        res.status(500).json({ error: "Internal Server Error" });
-    }
-});
 
 app.get('/api/admin/products', requireAuth, async (req, res) => {
     const { data: rows, error } = await supabase.from('products').select('*').order('id', { ascending: false });
