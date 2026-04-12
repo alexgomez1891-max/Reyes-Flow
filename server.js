@@ -11,6 +11,23 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'", "'unsafe-inline'", "https://*.supabase.co"],
+            connectSrc: ["'self'", "https://*.supabase.co"],
+            styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+            fontSrc: ["'self'", "https://fonts.gstatic.com"],
+            imgSrc: ["'self'", "data:", "https://images.unsplash.com"]
+        }
+    }
+}));
+app.use(cors({
+    origin: ['https://og-reyes.online', 'https://www.og-reyes.online', 'http://localhost:3000', 'http://127.0.0.1:5500'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 // Email Transporter Setup
 const transporter = nodemailer.createTransport({
@@ -25,24 +42,9 @@ const transporter = nodemailer.createTransport({
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
 
 // Sec-Op: Configured CSP to allow necessary inline scripts/styles, external images/fonts, and Supabase
-app.use(helmet({
-    contentSecurityPolicy: {
-        directives: {
-            defaultSrc: ["'self'"],
-            scriptSrc: ["'self'", "'unsafe-inline'", "https://*.supabase.co"],
-            connectSrc: ["'self'", "https://*.supabase.co"],
-            styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-            fontSrc: ["'self'", "https://fonts.gstatic.com"],
-            imgSrc: ["'self'", "data:", "https://images.unsplash.com"]
-        }
-    }
-}));
 
-app.use(cors({
-    origin: ['https://og-reyes.online', 'https://www.og-reyes.online', 'http://localhost:3000', 'http://127.0.0.1:5500'],
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization']
-}));
+
+
 
 app.use(express.json({ limit: '10kb' })); // Mandatory: Payload size limit
 app.use(express.urlencoded({ extended: true }));
@@ -155,7 +157,7 @@ app.post('/api/checkout', async function (request, response) {
         await resend.emails.send({
             from: 'OG Reyes <ventas@og-reyes.online>',
             to: [cleanEmail],
-            reply_to: 'tu_correo_personal@gmail.com',
+            reply_to: 'OGREYES@gmail.com',
             subject: `OG Reyes - Tu Recibo Oficial [${ticketId}]`,
             html: `<h2>¡Gracias por tu compra, ${cleanName}!</h2><p>Tu número de ticket es <strong>${ticketId}</strong>.</p><p>Total pagado: $${calculatedTotal.toFixed(2)}</p><p>Nos pondremos en contacto contigo pronto.</p>`
         });
