@@ -330,6 +330,17 @@
             color: white;
         }
 
+        .filter-btn.art-btn {
+            background-color: blue !important;
+            color: white !important;
+            border: 1px solid blue;
+        }
+
+        .filter-btn.art-btn:hover {
+            outline: 2px solid black !important;
+            border-color: black !important;
+        }
+
         /* ============ BUTTONS ============ */
         button {
             font-family: 'Syne', sans-serif;
@@ -738,6 +749,7 @@
 
     <div class="filter-bar" id="filterBar">
         <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn art-btn" data-category="Art">Art</button>
         <button class="filter-btn" data-category="Upper Body">Upper Body</button>
         <button class="filter-btn" data-category="Lower Body">Lower Body</button>
         <button class="filter-btn" data-category="Accessories">Accessories</button>
